@@ -23,11 +23,11 @@ It includes methods for managing the motor state, sending and receiving CAN mess
 using namespace ICANCONTROLLER;
 
 namespace CANOPENCONTROLLER {
-union PDO_MAPPING {
-    struct {
-        OBJECT_INDEX object_index;
-        SUB_INDEX sub_index;
+union PDO_MAPPING { //for little endian
+    struct __attribute__((packed)){
         uint8_t length;
+        SUB_INDEX sub_index;
+        OBJECT_INDEX object_index;
     };
     uint32_t value;
 };
