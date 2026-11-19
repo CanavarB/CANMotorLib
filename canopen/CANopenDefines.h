@@ -18,8 +18,8 @@ constexpr uint16_t RPDO1_COB_ID_OFFSET     = 0x0200;
 constexpr uint16_t RPDO2_COB_ID_OFFSET     = 0x0300;
 constexpr uint16_t RPDO3_COB_ID_OFFSET     = 0x0400;
 constexpr uint16_t RPDO4_COB_ID_OFFSET     = 0x0500;
-constexpr uint16_t SDO_TX_COB_ID_OFFSET    = 0x0580;
-constexpr uint16_t SDO_RX_COB_ID_OFFSET    = 0x0600;
+constexpr uint16_t SDO_TX_COB_ID_OFFSET    = 0x0600;
+constexpr uint16_t SDO_RX_COB_ID_OFFSET    = 0x0580;
 constexpr uint16_t HEARTBEAT_COB_ID_OFFSET = 0x0700;
 
 enum class SDO_COMMAND : std::uint8_t {
