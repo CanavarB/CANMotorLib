@@ -8,7 +8,7 @@ using namespace CANOPENCONTROLLER;
 typedef union {
     struct __attribute__((packed)) {
         uint16_t control_word;
-        uint32_t target_position;
+        int32_t target_position;
         MODES_OF_OPERATION mode;
     };
     PDO pdo;
@@ -87,9 +87,9 @@ class LaifualController : public CANopenController {
     err_t readTPDO2(uint16_t timeout_ms = 100)
     { return CanController.read(tpdo2_message_offset, getTPDO2()->pdo, timeout_ms); }
 
-    err_t transmitRPDO1() { return CanController.write(rpdo1_message_offset, getRPDO1()->pdo, sizeof(RPDO1_t)); }
+    err_t transmitRPDO1() { return CanController.write(rpdo1_message_offset, getRPDO1()->pdo, 7); }
 
-    err_t transmitRPDO2() { return CanController.write(rpdo2_message_offset, getRPDO2()->pdo, sizeof(RPDO2_t)); }
+    err_t transmitRPDO2() { return CanController.write(rpdo2_message_offset, getRPDO2()->pdo, 8); }
 
     err_t setReleaseBrake(uint32_t value) { return SDO_Write(OBJECT_INDEX::RELEASE_BRAKE, SUB_INDEX::ZERO, value); }
 
