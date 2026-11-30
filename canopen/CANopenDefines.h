@@ -4,7 +4,9 @@
 
 namespace CANOPENCONTROLLER {
 
-constexpr size_t BITS_PER_BYTE             = 8;
+#ifndef BITS_PER_BYTE
+constexpr size_t BITS_PER_BYTE = 8;
+#endif
 constexpr size_t NMT_MESSAGE_SIZE          = 2;
 constexpr size_t STANDARD_SDO_MESSAGE_SIZE = 8;
 constexpr size_t MAX_PDO_SIZE              = 8;
