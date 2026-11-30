@@ -23,8 +23,8 @@ It includes methods for managing the motor state, sending and receiving CAN mess
 using namespace ICANCONTROLLER;
 
 namespace CANOPENCONTROLLER {
-union PDO_MAPPING { //for little endian
-    struct __attribute__((packed)){
+union PDO_MAPPING { // for little endian
+    struct __attribute__((packed)) {
         uint8_t length;
         SUB_INDEX sub_index;
         OBJECT_INDEX object_index;
@@ -205,20 +205,20 @@ class CANopenController {
 
     err_t setTPDO1(const uint8_t* data, uint8_t dlc)
     {
-        __builtin_memcpy((uint8_t*)data, TPDO1, MAX_PDO_SIZE);
+        __builtin_memcpy(TPDO1, (uint8_t*)data, MAX_PDO_SIZE);
         return OK;
     }
     err_t setTPDO2(const uint8_t* data, uint8_t dlc)
     {
-        __builtin_memcpy((uint8_t*)data, TPDO2, MAX_PDO_SIZE);
+        __builtin_memcpy(TPDO2, (uint8_t*)data, MAX_PDO_SIZE);
         return OK;
     }
 
   protected:
-    PDO RPDO1;
-    PDO RPDO2;
-    PDO TPDO1;
-    PDO TPDO2;
+    PDO RPDO1 = {};
+    PDO RPDO2 = {};
+    PDO TPDO1 = {};
+    PDO TPDO2 = {};
 
     CANopenController(ICANController& CanController, MotorConfig_t config)
         : config(config), CanController(CanController),
@@ -281,7 +281,7 @@ class CANopenController {
     {
         SDOMessage SDO_TX = {SDO_COMMAND::READ, index, sub_index, 0};
         SDOMessage SDO_RX{};
-        err_t err;
+        err_t err = READ_ERROR;
 
         for (size_t i = 0; i < retry_count; i++) {
             err = CanController.write(sdo_transmit_message_offset, (uint8_t*)&SDO_TX, STANDARD_SDO_MESSAGE_SIZE);
