@@ -19,3 +19,6 @@ target_link_libraries(laifual_controller
     PUBLIC
         canopen
 )
+if(TARGET zephyr_interface)
+    target_link_libraries(laifual_controller PUBLIC zephyr_interface)
+endif()
