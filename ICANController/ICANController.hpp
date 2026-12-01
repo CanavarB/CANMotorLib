@@ -36,7 +36,7 @@ using CANFilterCallback = std::function<err_t(const uint8_t*, uint8_t)>;
     do {                                                                                                               \
         err = (expr);                                                                                                  \
         if (err != OK) {                                                                                               \
-            fprintf(stderr, "%s: ERR:%d\r\n", msg, err);                                                               \
+            LOGE("%s: ERR:%d\r\n", msg, err);                                                                          \
             return err;                                                                                                \
         }                                                                                                              \
     } while (0)
