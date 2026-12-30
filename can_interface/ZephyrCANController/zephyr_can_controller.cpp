@@ -95,9 +95,11 @@ void ZephyrCANController::rxCallback(const struct device*, struct can_frame* fra
     auto* instance      = static_cast<ZephyrCANController*>(controller);
     CANFilterData_t* fd = instance->find(frame->id);
     if (fd == nullptr) return;
-    memcpy(fd->data, frame->data, frame->dlc);
-    k_sem_give(&fd->sem);
     if (fd->callback) fd->callback(fd->data, frame->dlc);
+    else {
+        memcpy(fd->data, frame->data, frame->dlc);
+        k_sem_give(&fd->sem);
+    }
 }
 
 ZephyrCANController::~ZephyrCANController()
